@@ -29,11 +29,6 @@ jobs:
       - name: Installing/Updating libraries
         run: |
           haxe -cp commandline -D analyzer-optimize --run Main setup -s
-      - name: Syncing Lime submodules
-        run: |
-          cd .haxelib/lime/git
-          git submodule sync --recursive
-          git submodule update --init --recursive --force
       - name: Rebuilding Lime for iOS
         timeout-minutes: 90
         run: haxelib run lime rebuild ios -release -nocolor
