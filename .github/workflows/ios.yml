@@ -9,6 +9,8 @@ jobs:
     name: iOS Build
     permissions: write-all
     runs-on: macos-15
+    env:
+      IPHONE_VER: "13.0"
     steps:
       - name: Pulling the new commit
         uses: actions/checkout@v4
