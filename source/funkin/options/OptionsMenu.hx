@@ -62,12 +62,12 @@ class OptionsMenu extends TreeMenu {
 	override function create() {
 		super.create();
 
-		if (funkin.backend.system.Controls.instance.touchC)
-		{
-			mainOptions = mainOptions.filter(function(option) {
-				return option.name != "optionsTree.controls-name";
-			});
-		}
+		var options = mainOptions;
+if (funkin.backend.system.Controls.instance.touchC && !funkin.backend.system.Controls.hasKeyboard)
+	options = mainOptions.filter(o -> o.name != "optionsTree.controls-name");
+		
+	    
+	
 
 		CoolUtil.playMenuSong();
 
@@ -78,9 +78,9 @@ class OptionsMenu extends TreeMenu {
 		bg.scrollFactor.set();
 		updateBG();
 
-		for (i in mainOptions) if (i.name == "optionsTree.language-name" && Flags.DISABLE_LANGUAGES) mainOptions.remove(i);
+		for (i in options) if (i.name == "optionsTree.language-name" && Flags.DISABLE_LANGUAGES) options.remove(i);
 
-		addMenu(new TreeMenuScreen('optionsMenu.header.title', 'optionsMenu.header.desc', [for (o in mainOptions) new TextOption(o.name, o.desc, o.suffix != null ? o.suffix : " >", () -> {
+		addMenu(new TreeMenuScreen('optionsMenu.header.title', 'optionsMenu.header.desc', [for (o in options) new TextOption(o.name, o.desc, o.suffix != null ? o.suffix : " >", () -> {
 			if (o.substate != null) {
 				persistentUpdate = false;
 				persistentDraw = true;
