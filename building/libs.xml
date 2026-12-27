@@ -5,7 +5,7 @@
 
 		<!-- OpenFL & Lime (Required for Flixel) -->
 		<git name="openfl" url="https://github.com/HomuHomu833-haxe-stuff/cne-openfl" />
-		<git name="lime" url="https://github.com/HomuHomu833-haxe-stuff/lime" />
+		<git name="lime" url="https://github.com/CodenameCrew/cne-lime" ref="cne" />
 
 		<!-- Flixel -->
 		<git name="flixel" url="https://github.com/HomuHomu833-haxe-stuff/cne-flixel" />
@@ -16,7 +16,7 @@
 		<git name="flxanimate" url="https://github.com/CodenameCrew/cne-flxanimate" />
 		<git name="hxdiscord_rpc" url="https://github.com/CodenameCrew/cne-hxdiscord_rpc" skipDeps="true" />
 		<lib name="funkin-modchart" version="1.2.4" skipDeps="true" />
-		<git name="hxvlc" url="https://github.com/HomuHomu833-haxe-stuff/cne-hxvlc" skipDeps="true" />
+		<git name="hxvlc" url="https://github.com/CodenameCrew/cne-hxvlc" skipDeps="true" />
 
 		<!-- Documentation and other features -->
 		<git name="away3d" url="https://github.com/CodenameCrew/away3d" />
@@ -26,9 +26,10 @@
 
 		<lib name="nape-haxe4" />
 
-		<git name="format" url="https://github.com/HomuHomu833-haxe-stuff/format" />
-		<git name="hxp" url="https://github.com/HomuHomu833-haxe-stuff/hxp" />
+		<lib name="format" />
+		<lib name="hxp" />
 
-		<git name="hxcpp" url="https://github.com/HomuHomu833-haxe-stuff/hxcpp" />
+		<git name="hxcpp" url="https://github.com/CodenameCrew/cne-hxcpp" />
+		<cmd inLib="hxcpp" dir="tools/hxcpp" cmd="haxe compile.hxml" />
 	</if>
 </libraries>
