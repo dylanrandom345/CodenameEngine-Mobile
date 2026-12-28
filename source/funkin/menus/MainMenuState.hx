@@ -32,7 +32,9 @@ class MainMenuState extends MusicBeatState
 	override function create()
 	{
 
+		funkin.menus.TitleState.crumb("4 menu create");
 		super.create();
+		funkin.menus.TitleState.crumb("5 menu super.create listo");
 
 		DiscordUtil.call("onMenuLoaded", ["Main Menu"]);
 
@@ -95,7 +97,10 @@ class MainMenuState extends MusicBeatState
 		add(devModeWarning);
 		devModeWarning.scrollFactor.set();
 		devModeWarning.alpha = 0;
+		funkin.menus.TitleState.crumb("6 menu create completo");
 	}
+
+	var crumbFrames:Int = 0;
 
 	var selectedSomethin:Bool = false;
 	var forceCenterX:Bool = true;
@@ -103,6 +108,8 @@ class MainMenuState extends MusicBeatState
 
 	override function update(elapsed:Float)
 	{
+		crumbFrames++;
+		if (crumbFrames == 1 || crumbFrames == 120) funkin.menus.TitleState.crumb("7 menu frame " + crumbFrames);
 		if (FlxG.sound.music.volume < 0.8)
 			FlxG.sound.music.volume += 0.5 * elapsed;
 
