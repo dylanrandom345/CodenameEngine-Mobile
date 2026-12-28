@@ -8,7 +8,7 @@ jobs:
   build:
     name: iOS Build
     permissions: write-all
-    runs-on: macos-15-large
+    runs-on: macos-15
     env:
       HXCPP_IOS_MIN_VERSION: "13.0"
     steps:
