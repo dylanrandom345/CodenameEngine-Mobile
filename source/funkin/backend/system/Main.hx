@@ -158,8 +158,6 @@ class Main extends Sprite
 		#if DARK_MODE_WINDOW
 		if(funkin.backend.utils.NativeAPI.hasVersion("Windows 10")) funkin.backend.utils.NativeAPI.redrawWindowHeader();
 		#end
-        openfl.Lib.current.stage.addEventListener(openfl.events.KeyboardEvent.KEY_DOWN,
-	    function(_) funkin.backend.system.Controls.hasKeyboard = true);
 		ModsFolder.init();
 		#if MOD_SUPPORT
 		if (FileSystem.exists(#if android StorageUtil.getExternalStorageDirectory() + #elseif (!android && mobile) StorageUtil.getStorageDirectory() + #end "mods/autoload.txt"))
