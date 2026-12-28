@@ -8,7 +8,7 @@ jobs:
   build:
     name: iOS Build
     permissions: write-all
-    runs-on: macos-15-intel
+    runs-on: macos-26
     env:
       HXCPP_IOS_MIN_VERSION: "13.0"
     steps:
@@ -57,7 +57,7 @@ jobs:
             }
       - name: Making ipa file
         run: |
-          brew install ldid
+          brew install ldid || command -v ldid
           cd export/release/ios/build/Release-iphoneos/CodenameEngine.app
           ldid -S../../../CodenameEngine/CodenameEngine.entitlements CodenameEngine
           cd ..
