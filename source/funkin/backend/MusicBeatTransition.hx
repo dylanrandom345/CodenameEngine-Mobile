@@ -29,7 +29,10 @@ class MusicBeatTransition extends MusicBeatSubstate {
 		this.newState = newState;
 	}
 
+	var crumbUpdated:Bool = false;
+
 	public override function create() {
+		funkin.menus.TitleState.crumb("A transicion create");
 		if (newState != null)
 			add(new FunkinParentDisabler(true, false));
 
@@ -70,9 +73,11 @@ class MusicBeatTransition extends MusicBeatSubstate {
 
 		super.create();
 		transitionScript.call('postCreate', [event]);
+		funkin.menus.TitleState.crumb("B transicion creada");
 	}
 
 	public override function update(elapsed:Float) {
+		if (!crumbUpdated) { crumbUpdated = true; funkin.menus.TitleState.crumb("C transicion primer update"); }
 		transitionScript.call('update', [elapsed]);
 		super.update(elapsed);
 
