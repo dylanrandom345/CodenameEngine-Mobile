@@ -98,6 +98,18 @@ class TitleState extends MusicBeatState
 
 	var transitioning:Bool = false;
 
+	// TEMPORAL: anota cada paso en logs/enter.txt
+	public static function crumb(text:String) {
+		#if sys
+		try {
+			if (!sys.FileSystem.exists('logs')) sys.FileSystem.createDirectory('logs');
+			var out = sys.io.File.append('logs/enter.txt', false);
+			out.writeString(Date.now().toString() + ' ' + text + '\n');
+			out.close();
+		} catch (e:Dynamic) {}
+		#end
+	}
+
 	override function update(elapsed:Float)
 	{
 		if (FlxG.keys.justPressed.F)  FlxG.fullscreen = !FlxG.fullscreen;
@@ -140,6 +152,7 @@ class TitleState extends MusicBeatState
 	}
 
 	public function pressEnter() {
+		crumb("1 pressEnter, teclado=" + FlxG.keys.pressed.ENTER);
 		titleText.animation.play('press');
 
 		FlxG.camera.flash(FlxColor.WHITE, 1);
@@ -152,6 +165,7 @@ class TitleState extends MusicBeatState
 	}
 
 	function goToMainMenu(force = true) {
+		crumb("2 goToMainMenu force=" + force);
 		#if UPDATE_CHECKING
 		if (!force && !Flags.DISABLE_AUTOUPDATER) {
 			funkin.backend.system.updating.UpdateUtil.waitForUpdates(false, (report) -> {
