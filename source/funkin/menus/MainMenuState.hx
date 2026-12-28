@@ -101,6 +101,14 @@ class MainMenuState extends MusicBeatState
 	}
 
 	var crumbFrames:Int = 0;
+	var crumbDraws:Int = 0;
+
+	override function draw() {
+		var first = crumbDraws++ == 0;
+		if (first) funkin.menus.TitleState.crumb("D menu primer draw");
+		super.draw();
+		if (first) funkin.menus.TitleState.crumb("E menu draw listo");
+	}
 
 	var selectedSomethin:Bool = false;
 	var forceCenterX:Bool = true;
