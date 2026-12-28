@@ -177,7 +177,7 @@ class CopyState extends funkin.backend.MusicBeatState
 		switch (Path.extension(file).toLowerCase())
 		{
 			case 'otf' | 'ttf':
-				return ByteArray.fromFile(#if ios lime.system.System.applicationDirectory + #end file);
+				return ByteArray.fromFile(#if ios lime.system.System.applicationDirectory + "assets/" + #end file);
 			default:
 				return OpenFLAssets.getBytes(file);
 		}
