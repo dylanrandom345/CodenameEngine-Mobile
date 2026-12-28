@@ -128,6 +128,7 @@ class MusicBeatTransition extends MusicBeatSubstate {
 		transitionScript.call('onFinish', [event]);
 		if (event.cancelled) return;
 
+		funkin.menus.TitleState.crumb("3 transicion terminada " + Type.getClassName(Type.getClass(newState)));
 		if (newState != null)
 			FlxG.switchState(newState);
 		close();
